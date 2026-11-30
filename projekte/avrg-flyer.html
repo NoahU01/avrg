@@ -192,7 +192,7 @@
             <p class="bp-label">Ziel</p>
             <p class="w5v-thema">Altersvorsorgedepot 2027</p>
             <div class="bp-unten">
-              <div class="bp-passagier"><p class="bp-label">Passagier</p></div>
+              <div class="bp-passagier"><p class="bp-label">Passagier</p><div class="bp-adresse" aria-label="Adressfeld"></div></div>
               <div class="bp-gepaeck">
                 <p class="bp-label">Im Gepäck</p>
                 <ul class="w5v-fragen"><li><i><svg><use href="#f-haken"/></svg></i>Betrifft mich das?</li><li><i><svg><use href="#f-haken"/></svg></i>Wenn ja: wie?</li><li><i><svg><use href="#f-haken"/></svg></i>Habe ich einen Vorteil?</li></ul>
@@ -794,6 +794,9 @@ body:not(.fl-zeigen) .fl-linien{display:none}
 /* Entwurf 6.2.2: Adressfeld „Passagier“ links, „Im Gepäck“ rechts – rechte Kante auf der rechten Kante von „KLR“ */
 .bp-unten{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start}
 .bp-gepaeck{justify-self:end}
+/* Adressfeld (30.11.2026): leer und weiß, links bündig mit Logo, UNK, Ziel und Passagier (10 mm),
+   Oberkante auf der Oberkante des ersten roten Kästchens (63,42 mm), rechts 5 mm Luft vor „Im Gepäck“, unten im Sicherheitsabstand */
+.bp-adresse{width:calc(var(--mm)*74.7);height:calc(var(--mm)*29.6);margin-top:calc(var(--mm)*2);background:#fff;border-radius:calc(var(--mm)*1.2)}
 </style>
 <script>
 (function(){var c=document.getElementById('fl-linien');function s(){document.body.classList.toggle('fl-zeigen',c.checked);}c.addEventListener('change',s);s();})();
