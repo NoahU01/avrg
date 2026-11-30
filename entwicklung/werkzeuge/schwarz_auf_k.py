@@ -1,4 +1,7 @@
-"""Dunkle, fast neutrale CMYK-Töne in einer UNKOMPRIMIERTEN PDF auf reines Schwarz (K) setzen –
+"""Sparkassen-Rot (Daniel, 30.11.2026): Jedes Rot (C und K nahe 0, M und Y hoch) wird fest auf C0 M100 Y95 K0 gesetzt –
+CMYK-Näherung von HKS 13 (viaprinto). Verbindlicher Wert steht im Illustrator-Farbbuch „HKS K Process“.
+
+Dunkle, fast neutrale CMYK-Töne in einer UNKOMPRIMIERTEN PDF auf reines Schwarz (K) setzen –
 Ersatz mit gleicher Byte-Länge (mit Leerzeichen aufgefüllt), damit Längen und Querverweise gültig bleiben.
 Helle Hintergrundfläche und Rot bleiben. Ziel-K nach gleicher Helligkeit (L*) wie in FOGRA39."""
 import re, sys
@@ -17,6 +20,9 @@ d = open(sys.argv[1], 'rb').read(); prot = {}
 def f(mo):
     alt = mo.group(1); c, m, y, k = map(float, alt.split())
     L = lstern(c, m, y, k)
+    if c < .06 and k < .06 and m > .85 and y > .7:
+        neu = b"0 1 0.95 0"; prot[alt.decode()] = neu.decode()
+        return neu.ljust(len(alt)) + mo.group(2)
     if max(c, m, y) - min(c, m, y) <= .15 and L < 88:
         neu = f"0 0 0 {k_fuer(L):g}".encode(); prot[alt.decode()] = neu.decode()
         assert len(neu) <= len(alt)
